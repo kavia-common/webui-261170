@@ -37,6 +37,10 @@
 source /lib/rdk/t2Shared_api.sh
 source /etc/device.properties
 
+echo "setenv.add-environment = (\
+\"WAN0_IS_DUMMY\" => \"$WAN0_IS_DUMMY\"
+)"
+
 #WEBGUI_SRC=/fss/gw/usr/www/html.tar.bz2
 #WEBGUI_DEST=/var/www
 

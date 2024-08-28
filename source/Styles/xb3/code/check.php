@@ -23,6 +23,7 @@
  * Set the Locale for the Web UI based on the LANG setting or current linux locale
  */
 $locale = getenv("LANG");
+
 if(isset($locale)) {
     if(!isset($_SESSION['language']) || setlocale(LC_MESSAGES, 0) != $locale){
         //putenv("LANG=" . $locale);
@@ -325,7 +326,7 @@ header('X-robots-tag: noindex,nofollow');
 		}
 		return in_array($server_ip, $lan_ip);
 	}
-	function get_ips($if_name){
+ 	function get_ips($if_name){
 		$out = array();
 		$tmp = array();
 		$ret = array();
@@ -340,15 +341,25 @@ header('X-robots-tag: noindex,nofollow');
 		return $ret;
 	}
 	function if_type($ip_addr){
-		$tmp	= array();
+		$is_dummy_wan0 = getenv("WAN0_IS_DUMMY");
+		$tmp = array();
 		$lxc_check = array();
 		$lan_ip	= get_ips("brlan0");
 		exec('grep -a container=lxc /proc/1/environ', $lxc_check, $status);//use eth0 if webserver is running in lxc
 		if (0==$status) {
 			$cm_ip  = get_ips("eth0");
-		} else {
-			$cm_ip  = get_ips("wan0");
-		}
+		} 
+		else
+                {  
+                    if ($is_dummy_wan0 == "true")
+                    {   
+		        $cm_ip  = get_ips("privbr");
+	            }
+	            else
+	            {
+		        $cm_ip  = get_ips("wan0");
+                    }
+                }    
 		if (strstr($ip_addr, ".")){		//ipv4, something like "::ffff:10.1.10.1"
 			$tmp	 = explode(":", $ip_addr);
 			$ip_addr = array_pop($tmp);
