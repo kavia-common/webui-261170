@@ -104,6 +104,9 @@ function sec2dhms($sec)
 			$WANIPv6LinkLocal = $val;
 		}
 	}
+        if (!$WANIPv6) {
+                $WANIPv6 = getStr("Device.DeviceInfo.X_COMCAST-COM_WAN_IPv6");
+        }
 	$sta_inet = (getStr("Device.DeviceInfo.X_RDKCENTRAL-COM.InternetStatus")=="true") ? "true" : "false";
 	//in Bridge mode > Internet connectivity status is always active
 	$sta_inet = ($_SESSION["lanMode"] == "bridge-static") ? "true" : $sta_inet ;
