@@ -311,7 +311,20 @@ then
  	       		fi
 		sleep 2
 		done
-	
+
+		MAX_NUM_TRIES=20
+                for ((i=1; i<=MAX_NUM_TRIES; i++ ));
+                do
+                    echo "WEBGUI : Waiting for WiFi Agent to initalize completely before captive portal"
+                    CHECK_WIFI_INITIALIZED=`find /tmp/ -name "wifi_dml_complete"`
+                    if [ "$CHECK_WIFI_INITIALIZED" != "" ]
+                    then
+                        echo "WEBGUI : WiFi Agent is initialized proceeding to captive portal"
+                        break
+                    fi
+
+                    sleep 6 
+                done
 
 	else
 		if [ ! -e "$REVERT_FLAG" ] && [ "$NETWORKRESPONSEVALUE" = "204" ]
