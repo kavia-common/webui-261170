@@ -147,13 +147,13 @@ if ($i == 1 || $i == 2 || $i == 17) {
                                 if($OperatingChannelBandwidth == "6GHz" && $i==17){
 					if (strstr($Radio_3_Support_Modes, "ax"))
 					{
-						if($validation) $validation = ($radio_band=="6" && isValInArray($arConfig['wireless_mode'], ["ax", "a,n,ac,ax", "ax,be"]));
+						if($validation) $validation = ($radio_band=="6" && isValInArray($arConfig['wireless_mode'], ["ax", "be", "a,n,ac,ax", "ax,be"]));
 					}
                                 }else
                                 {
                                 	if (strstr($Radio_1_Support_Modes, "ax") && strstr($Radio_2_Support_Modes, "ax"))
 					{
-						if($validation) $validation = (($radio_band=="2.4" && isValInArray($arConfig['wireless_mode'], ["g,n", "g,n,ax", "g,n,ax,be"])) || ($radio_band=="5" && isValInArray($arConfig['wireless_mode'], ["a,n,ac", "a,n,ac,ax", "a,n,ac,ax,be"])));
+						if($validation) $validation = (($radio_band=="2.4" && isValInArray($arConfig['wireless_mode'], ["g,n", "g,n,ax", "g,n,ax,be"])) || ($radio_band=="5" && isValInArray($arConfig['wireless_mode'], ["a,n", "a,n,ac", "a,n,ac,ax", "a,n,ac,ax,be"])));
 					}
 					else
 					{

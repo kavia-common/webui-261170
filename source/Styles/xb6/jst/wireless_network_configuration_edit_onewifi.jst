@@ -1078,6 +1078,7 @@ function setResetInfo(info) {
                                         	if (strstr($supported_mode, "be")){
                                         		echo( '<option value="a,n,ac,ax,be" '); echo( ("a,n,ac,ax,be"==$wireless_mode)? 'selected':''); echo('>802.11 a/n/ac/ax/be</option>');
                                                 }
+                                                echo( '<option value="a,n" ');   echo( (  "a,n"==$wireless_mode)? 'selected':''); echo('>802.11 a/n</option>');
                                         	echo( '<option value="a,n,ac" '); echo( ("a,n,ac"==$wireless_mode)? 'selected':''); echo('>802.11 a/n/ac</option>');
 						echo( '<option value="a,n,ac,ax" '); echo( ("a,n,ac,ax"==$wireless_mode)? 'selected':''); echo('>802.11 a/n/ac/ax</option>');
 					}
@@ -1096,6 +1097,7 @@ function setResetInfo(info) {
 					if (strstr($supported_mode, "ax")){
                                         	 if (strstr($supported_mode, "be")){
                                                  	echo( '<option value="ax,be" '); echo( ("ax,be"==$wireless_mode)? 'selected':''); echo('>802.11 ax/be</option>');
+                                                        echo( '<option value="be" '); echo( ("be"==$wireless_mode)? 'selected':''); echo('>802.11 be</option>');
                                                  }
                                                   echo( '<option value="ax" '); echo( ("ax"==$wireless_mode)? 'selected':''); echo('>802.11 ax</option>');
 					}
