@@ -2287,7 +2287,6 @@ if($OperatingChannelBandwidth == "6GHz")
 		<input type="radio"  name="operation_mode1" value="true"  id="operation_mode1" <?% if ("true"==$operation_mode1) echo('checked="checked"');?> /><b>Green Field</b>
 	</div> --->
 	<div class="form-row" id="bandwidth_switch3">
-	<?%if (strpos($partnerId, "sky-") !== false){?>
                 <label for="channel_bandwidth203">Channel Bandwidth:</label>
 		<input type="radio"  name="channel_bandwidth3" value="20MHz" id="channel_bandwidth203" checked="checked" /><b>20</b>
 		<label for="channel_bandwidth4" class="acs-hide"></label>
@@ -2296,14 +2295,10 @@ if($OperatingChannelBandwidth == "6GHz")
 		<input type="radio"  name="channel_bandwidth3" value="80MHz"  id="channel_bandwidth5" <?% if ("80MHz"==$channel_bandwidth3) echo('checked="checked"');?> /><b>20/40/80</b>
 		<label for="channel_bandwidth6" class="acs-hide"></label>
 		<input type="radio"  name="channel_bandwidth3" value="160MHz" id="channel_bandwidth6" <?% if ("160MHz"==$channel_bandwidth3) echo('checked="checked"');?> /><b>20/40/80/160</b>
-        <?%}else{?>
-		<label for="channel_bandwidth6">Channel Bandwidth:</label>
-                <input type="radio"  name="channel_bandwidth3" value="160MHz" id="channel_bandwidth6" <?% if ("160MHz"==$channel_bandwidth) echo( 'checked="checked"');?> /><b>160</b>
                 <?% if (strstr($support_mode_6g, "be")){ ?>
 			<label for="channel_bandwidth7" class="acs-hide"></label>
-			<input type="radio"  name="channel_bandwidth3" value="320MHz" id="channel_bandwidth7" <?% if ("320MHz"==$channel_bandwidth) echo( 'checked="checked"');?> /><b>160/320</b>
+			<input type="radio"  name="channel_bandwidth3" value="320MHz" id="channel_bandwidth7" <?% if ("320MHz"==$channel_bandwidth3) echo( 'checked="checked"');?> /><b>20/40/80/160/320</b>
                 <?% } ?>
-	<?%}?>                
 	</div>
 	<div class="form-row odd">
 		<label for="guard_interval800ns1" id="wiremess19">Guard Interval:</label>
