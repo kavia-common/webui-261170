@@ -1002,7 +1002,6 @@ $(document).ready(function() {
 		if(!$isWpsSupported || !$isWpsAllowed) {
 			$(".div_wps_setting input, .div_wps_setting select").addClass('disabled').attr('disabled',true);
 			$("#wps_switch, #pin_switch").radioswitch("doEnable", false);
-                    	$("#mac_admin option[value = '1'], #mac_admin option[value = '2']").addClass('disabled').attr('disabled',true);
                     	$('.div_wps_setting *').addClass('disabled');
 			$('.div_wps_setting .btn').prop('disabled',true);
 			$('.div_wps_setting .btn').click(function(e) {
