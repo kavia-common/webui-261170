@@ -1128,6 +1128,10 @@ $("#downmess1").text($.i18n("Visit the "));
 $("#sooninfoapp").text($.i18n(" app"));
 $("#mapt").text($.i18n("MAP_T:"));
 $("#maptsharingratio").text($.i18n("MAP_T Sharing Ratio:"));
+$("#show_wifi_passkey").text($.i18n("Show Wi-Fi Passkey:"));
+$("#show_wifi_passkey24").text($.i18n("Show Wi-Fi Passkey (2.4 GHz):"));
+$("#show_wifi_passkey5").text($.i18n("Show Wi-Fi Passkey (5 GHz):"));
+$("#show_wifi_passkey6").text($.i18n("Show Wi-Fi Passkey (6 GHz):"));
 callback();
 }
 $.i18n().load({

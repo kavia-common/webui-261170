@@ -1288,6 +1288,10 @@
 " app":" ",
 " app.":".",
 "MAP_T:":"MAP-T:",
-"MAP_T Sharing Ratio:":"Rapporto condivisione IP MAP-T:"
+"MAP_T Sharing Ratio:":"Rapporto condivisione IP MAP-T:",
+"Show Wi-Fi Passkey:":"Mostra password rete WiFi:",
+"Show Wi-Fi Passkey (2.4 GHz):":"Mostra password rete WiFi (2,4 GHz):",
+"Show Wi-Fi Passkey (5 GHz):":"Mostra password rete WiFi (5 GHz):",
+"Show Wi-Fi Passkey (6 GHz):":"Mostra password rete WiFi (6 GHz):"
 }
 
