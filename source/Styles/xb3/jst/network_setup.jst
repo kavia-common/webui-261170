@@ -194,13 +194,14 @@ function sec2dhms($sec)
 					$Wan_Port_Status ="Disconnected";
 				}
 			}
-	$port_detail= "Device.IP.Interface."+$i+".LowerLayers";
+			$port_detail= "Device.IP.Interface."+$i+".LowerLayers";
 		}
 	}
 	$Wan_Port_Detail = getStr($port_detail);
 	$wan_port_value = substr($Wan_Port_Detail, -1);
 	$idwanconn ="";
 	$portVal="Port";
+	$is_wan_connected = false;
 	if($locale=="it"){
 		$portVal="Porta";
 	}
@@ -223,6 +224,7 @@ function sec2dhms($sec)
 			$idconn ="connected";
 			$Wan_Port_Status ="Connected";
 			$wan_port_value =  $portVal+" "+( parseInt($wan_port_value) + 1);
+			$is_wan_connected = true;
 		}
 		else{
 			$idconn ="disconnected";
@@ -236,7 +238,7 @@ function sec2dhms($sec)
 			$wan_port_value =  $portVal+" "+( parseInt($wan_port_value) + 1);
 		} else{
 			$idwanconn = "netsetmess38";
-		$wan_port_value = 'WAN is not connected';
+			$wan_port_value = 'WAN is not connected';
 		}
 	}
 	$modem_downstream = getStr("Device.X_RDK-Central_COM_WanAgent.WanOE.DownstreamCurrRate");
@@ -306,7 +308,8 @@ function sec2dhms($sec)
 			/* For BWG, we just use the DHCP GW received from upstream as the wan side GW */
 			$wanDefaultGatewayAddressIPv4 = getStr("Device.DHCPv4.Client.1.IPRouters");
 			if(get_mapt_status()) $wanDefaultGatewayAddressIPv4 = "NA";
-			echo( $wanDefaultGatewayAddressIPv4);
+			if((strpos($partnerId, "sky-") !== false) && !$is_wan_connected) $wanDefaultGatewayAddressIPv4 = "0.0.0.0";
+			echo($wanDefaultGatewayAddressIPv4);
 		?>
 		</span>
 	</div>

@@ -110,6 +110,84 @@ function sec2dhms($sec)
 	$sta_inet = (getStr("Device.DeviceInfo.X_RDKCENTRAL-COM.InternetStatus")=="true") ? "true" : "false";
 	//in Bridge mode > Internet connectivity status is always active
 	$sta_inet = ($_SESSION["lanMode"] == "bridge-static") ? "true" : $sta_inet ;
+
+	//WAN details Fetching
+	$wan_Interface_obj = "Device.IP.Interface.";
+	$wan_Interface_ids =  DmExtGetInstanceIds($wan_Interface_obj);
+	$wan_er_name = {};
+	$wan_interface_name = getStr($fistUSif+"Name");
+	for ($i= 1; $i< count($wan_Interface_ids);$i++){
+		$id = $wan_Interface_ids[$i];
+		$val_get = "Device.IP.Interface."+$i+".Name";
+		$wan_er_name[$id] = getStr($val_get);
+		if($wan_er_name[$id] == $wan_interface_name){ //"erouter0"
+			$wan_ip = "Device.IP.Interface."+$i+".IPv4Address.1.IPAddress";
+			$wan_ip_val = getStr($wan_ip);
+			if (inet_pton($wan_ip_val)) {
+				if($wan_ip_val != "0.0.0.0"){
+					$idconn ="connected";
+					$Wan_Port_Status ="Connected";
+				} else {
+					$idconn ="disconnected";
+					$Wan_Port_Status ="Disconnected";
+				}
+			} else if (inet_pton($WANIPv6)){
+				if($WANIPv6){
+					$idconn ="connected";
+					$Wan_Port_Status ="Connected";
+				} else {
+					$idconn ="disconnected";
+					$Wan_Port_Status ="Disconnected";
+				}
+			}
+			$port_detail= "Device.IP.Interface."+$i+".LowerLayers";
+		}
+	}
+	$Wan_Port_Detail = getStr($port_detail);
+	$wan_port_value = substr($Wan_Port_Detail, -1);
+	$idwanconn ="";
+	$portVal="Port";
+	$is_wan_connected = false;
+	if($locale=="it"){
+		$portVal="Porta";
+	}
+	if(strpos($partnerId, "sky-") !== false){
+		$ipv4_status = '';
+		$ipv6_status = '';
+		$fileget = file_exists("/tmp/OS_WANMANAGER_ENABLED");
+		if($fileget){
+			$wan_status = getWanDMs();
+			$ipv4_status_dm = $wan_status["ipv4status"];
+			$ipv6_status_dm = $wan_status["ipv6status"];
+		}
+		else{
+			$ipv4_status_dm =  "Device.X_RDK-Central_COM_WanAgent.IPV4WanConnectionState";
+			$ipv6_status_dm =  "Device.X_RDK-Central_COM_WanAgent.IPV6WanConnectionState";
+		}
+		$ipv4_status =  getStr($ipv4_status_dm);
+		$ipv6_status =  getStr($ipv6_status_dm);
+		if(strtoupper($ipv6_status) == 'UP' || strtoupper($ipv4_status) == 'UP'){
+			$idconn ="connected";
+			$Wan_Port_Status ="Connected";
+			$wan_port_value =  $portVal+" "+( parseInt($wan_port_value) + 1);
+			$is_wan_connected = true;
+		}
+		else{
+			$idconn ="disconnected";
+			$Wan_Port_Status ="Disconnected";
+			$idwanconn = "netsetmess38";
+			$wan_port_value = 'WAN is not connected';
+		}
+	}
+	else{
+		if($Wan_Port_Status !="Disconnected"){
+			$wan_port_value =  $portVal+" "+( parseInt($wan_port_value) + 1);
+			$is_wan_connected = true;
+		} else{
+			$idwanconn = "netsetmess38";
+			$wan_port_value = 'WAN is not connected';
+		}
+	}
 ?>
 <div id="content">
 <?% if(is_device_router()) { ?>
@@ -161,7 +239,8 @@ function sec2dhms($sec)
 			/* For BWG, we just use the DHCP GW received from upstream as the wan side GW */
 			$wanDefaultGatewayAddressIPv4 = getStr("Device.DHCPv4.Client.1.IPRouters");
 			if(get_mapt_status()) $wanDefaultGatewayAddressIPv4 = "NA";
-			echo( $wanDefaultGatewayAddressIPv4);
+			if((strpos($partnerId, "sky-") !== false) && !$is_wan_connected) $wanDefaultGatewayAddressIPv4 = "0.0.0.0";
+			echo($wanDefaultGatewayAddressIPv4);
 		?>
 		</span>
 	</div>
