@@ -28,8 +28,8 @@
 <?%
 $modelName= getStr("Device.DeviceInfo.ModelName");
 //if $removeHttpRM is true, removes HTTP Remote Management option from GUI
-if ($modelName == "SR300" || $modelName == "SR213") $removeHttpRM = true;
-else $removeHttpRM = false;
+$removeHttpRM = false;
+if ((strpos($partnerId, "sky-") !== false) && ($modelName != "SR203")) $removeHttpRM = true;
 $RemoteAccess_param = {
 	"http_mode"	: "Device.UserInterface.X_CISCO_COM_RemoteAccess.HttpEnable",
 	"https_mode"	: "Device.UserInterface.X_CISCO_COM_RemoteAccess.HttpsEnable",
