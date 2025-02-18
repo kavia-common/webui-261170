@@ -196,7 +196,7 @@ checkForWanFailOver()
     currentWanIf=`sysevent get current_wan_ifname`
     defaultWanIf=`sysevent get wan_ifname`
     echo_t "currentWanIf: $currentWanIf  defaultWanIf: $defaultWanIf"
-    if [ "$currentWanIf" == "$defaultWanIf" ];then
+    if [ "x$currentWanIf" = "x" ] || [ "$currentWanIf" == "$defaultWanIf" ];then
         AllowRemoteInterfaces=`dmcli eRT getv Device.X_RDK_WanManager.AllowRemoteInterfaces | grep value | cut -f3 -d : | cut -f2 -d" "`
         Interface_Available_Status=`dmcli eRT getv Device.X_RDK_WanManager.InterfaceAvailableStatus | grep -i "REMOTE_LTE,1"`
         echo_t "AllowRemoteInterfaces: $AllowRemoteInterfaces  Interface_Available_Status: $Interface_Available_Status"
@@ -209,6 +209,9 @@ checkForWanFailOver()
             echo_t "Network Response: checkForWanFailOver : disabled"
             return 0
         fi
+    else
+        echo_t "Network Response: checkForWanFailOver : enabled"
+        return 1
     fi
 }
 
@@ -217,7 +220,8 @@ checkRfStatus()
 {
     noRfCp=0
     checkForWanFailOver
-    wfoStatus=?
+    wfoStatus=$?
+    echo_t "WEBGUI: wfoStatus: $wfoStatus"
     if [ "$wfoStatus" = "0" ]
     then
         RF_SIGNAL_STATUS=`dmcli eRT getv Device.DeviceInfo.X_RDKCENTRAL-COM_CableRfSignalStatus | grep value | cut -f3 -d : | cut -f2 -d" "`
