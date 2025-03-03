@@ -678,25 +678,25 @@ function resolve_IPV6_global_address($address1, $address3){
 	return $IPV6_Addresses;
 }
 /**
- * Discription: 
+ * Discription:
  *     This function determines what the WAN type is
- *              
+ *
  * return: On a DOCSIS device returns "DOCSIS", on a EPON device retuns "EPON"
  */
 function get_wan_type()
 {
   if (typeof get_wan_type.wan_type == 'undefined')
   {
-	 // DSL Should be based on interface rather than model name.
-	$modelName = getStr("Device.DeviceInfo.ModelName");
+	// DSL Should be based on interface rather than model name.
+	$partnerId = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId");
 	if (getStr("Device.DPoE.Mac_address")){
-      		get_wan_type.wan_type = "EPON";
-	} else if (strpos($modelName, "SR20") !== false || strpos($modelName, "SR30") !== false || strpos($modelName, "SR21") !== false) {
-        	get_wan_type.wan_type = "DSL";
-    	} else {
-      		get_wan_type.wan_type = "DOCSIS";
-        }
-   }
+		get_wan_type.wan_type = "EPON";
+	} else if ($partnerId == "sky-uk") {
+		get_wan_type.wan_type = "DSL";
+	} else {
+		get_wan_type.wan_type = "DOCSIS";
+	}
+  }
   return get_wan_type.wan_type;
 }
 
