@@ -108,6 +108,10 @@ function security_mode($encrypt_mode, $encrypt_method) {
 		if ("AES" == $encrypt_method)
 			$security = "WPA3-Personal Transition";
 	}
+        else if ("WPA3-Personal-Compatibility" == $encrypt_mode){
+                if ("AES" == $encrypt_method)
+                        $security = "WPA3-Personal Compatibility";
+        }
 	else {
 		$security = "None";
 	}
@@ -220,6 +224,10 @@ if ($i == 1 || $i == 2 || $i == 17) {
 					  break;
 					case "WPA3-Personal Transition":
                                           $encrypt_mode   = "WPA3-Personal-Transition";
+                                          $encrypt_method = "AES";
+                                          break;
+                                        case "WPA3-Personal Compatibility":
+                                          $encrypt_mode   = "WPA3-Personal-Compatibility";
                                           $encrypt_method = "AES";
                                           break;
 					case "None":
