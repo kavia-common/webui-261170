@@ -691,7 +691,7 @@ function get_wan_type()
 	$partnerId = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId");
 	if (getStr("Device.DPoE.Mac_address")){
 		get_wan_type.wan_type = "EPON";
-	} else if ($partnerId == "sky-uk") {
+	} else if (strpos($partnerId, "sky-") !== false) {
 		get_wan_type.wan_type = "DSL";
 	} else {
 		get_wan_type.wan_type = "DOCSIS";
