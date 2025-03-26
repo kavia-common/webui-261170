@@ -54,8 +54,7 @@ echo "setenv.add-environment = (\
 #	echo "WEBGUI SRC does not exist!"
 #fi
 if [ -z $1 ] && [ ! -f /tmp/webuifwbundle ]; then
-    fwbundlename=$(basename `find /etc/ -name "webui-cert-bundle*.tar"`)
-    if [ ! -f /nvram/certs/myrouter.io.cert.pem ] || [ -f /etc/$fwbundlename ]; then
+    if [ ! -f /nvram/certs/myrouter.io.cert.pem ] || [ -f /etc/webui-cert-bundle*.tar ]; then
         if [ -f /lib/rdk/check-webui-update.sh ]; then
             sh /lib/rdk/check-webui-update.sh
         else
