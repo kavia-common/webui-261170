@@ -178,7 +178,6 @@ function sec2dhms($sec)
 	if($locale=="it"){
 		$portVal="Porta";
 	}
-	if(strpos($partnerId, "sky-") !== false){
 		$ipv4_status = '';
 		$ipv6_status = '';
 		$fileget = file_exists("/tmp/OS_WANMANAGER_ENABLED");
@@ -205,8 +204,8 @@ function sec2dhms($sec)
 			$idwanconn = "netsetmess38";
 			$wan_port_value = 'WAN is not connected';
 		}
-	}
-	else{
+
+	if(strpos($partnerId, "sky-") == false){
 		if($Wan_Port_Status !="Disconnected"){
 			$wan_port_value =  $portVal+" "+( parseInt($wan_port_value) + 1);
 			$is_wan_connected = true;
@@ -347,7 +346,7 @@ function sec2dhms($sec)
 	</div>
 	<div class="form-row odd">
 		<span class="readonlyLabel">DHCP Client (IPv4):</span>
-		<span class="value"><?% echo( ("DHCP"==getStr("Device.X_CISCO_COM_DeviceControl.WanAddressMode")) ? "Enabled" : "Disabled");?></span>
+		<span class="value"><?% echo( ("UP"==strtoupper($ipv4_status)) ? "Enabled" : "Disabled");?></span>
 	</div>
 	<div class="form-row ">
 		<span class="readonlyLabel">DHCP Client (IPv6):</span> <span class="value">
