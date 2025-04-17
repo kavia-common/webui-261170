@@ -451,7 +451,7 @@ function sec2dhms($sec)
 		<span class="readonlyLabel" id="wanmac">WAN MAC:</span>
 		<span class="value">
 			<?%
-				$l2_iface = getStr($fistUSif+"LowerLayers");
+			    /*	$l2_iface = getStr($fistUSif+"LowerLayers");
 				$l1_iface = getStr($l2_iface+".LowerLayers");
 				if ($l1_iface) {
 					echo(strtoupper(getStr($l1_iface+".MACAddress")));
@@ -459,6 +459,8 @@ function sec2dhms($sec)
 				else {
 					echo(strtoupper(getStr($l2_iface+".MACAddress")));
 				}
+                           */
+                                echo(strtoupper(getStr("Device.DeviceInfo.X_COMCAST-COM_WAN_MAC")));
 			?>
 		</span>
 	</div>
