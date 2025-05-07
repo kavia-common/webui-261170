@@ -182,13 +182,13 @@ else
                         {
                         	if (strstr($Radio_3_Support_Modes, "ax"))
                                 {
-                                	if($validation) $validation = ($i==17 && isValInArray($arConfig['wireless_mode'], ["ax,be","ax"]));
+                                	if($validation) $validation = ($i==17 && isValInArray($arConfig['wireless_mode'], ["ax,be","ax","be"]));
                                 }
                         }else
                         {
 				if (strstr($Radio_1_Support_Modes, "ax") && strstr($Radio_2_Support_Modes, "ax"))
 				{
-					if($validation) $validation = (($i==1 && isValInArray($arConfig['wireless_mode'], ["g,n,ax,be", "g,n", "g,n,ax"])) || ($i==2 && isValInArray($arConfig['wireless_mode'], ["a,n,ac,ax,be", "a,n,ac", "a,n,ac,ax"])));
+					if($validation) $validation = (($i==1 && isValInArray($arConfig['wireless_mode'], ["g,n,ax,be", "g,n", "g,n,ax"])) || ($i==2 && isValInArray($arConfig['wireless_mode'], ["a,n,ac,ax,be", "a,n,ac", "a,n,ac,ax", "a,n"])));
 				}
 				else
 				{
