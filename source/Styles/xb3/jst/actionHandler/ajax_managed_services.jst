@@ -106,9 +106,11 @@ if (isset($_POST['add'])){
 			if ($UTC_local_Time_conversion) $timeData = days_time_conversion_set($startTime, $endTime, $blockDays);
 			else $timeData = [$startTime, $endTime, $blockDays, false]/*p2j-array*/;
 			//for the first rule
-			addTblObj("Device.X_Comcast_com_ParentalControl.ManagedServices.Service.");
-			$IDs=explode(",",getInstanceIDs("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."));
-			$i=$IDs[count($IDs)-1];
+                        // Getting the instance id directly from addTblObj as, addTblObj() returns the correct instance value.
+                        // Since for 64 bit, the array alignment varies and $IDs[count($IDs)-1] gets corrupted.
+			$i=addTblObj("Device.X_Comcast_com_ParentalControl.ManagedServices.Service.");
+			//$IDs=explode(",",getInstanceIDs("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."));
+			//$i=$IDs[count($IDs)-1];
 			setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".Description",$service,false);
 			setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".Protocol",$protocol,false);
 			setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".StartPort",$startPort,false);
@@ -121,9 +123,11 @@ if (isset($_POST['add'])){
 			setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".AlwaysBlock",$block,true);
 			if($timeData[3]){
 				//for the second rule
-				addTblObj("Device.X_Comcast_com_ParentalControl.ManagedServices.Service.");
-				$IDs=explode(",",getInstanceIDs("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."));
-				$i=$IDs[count($IDs)-1];
+                                // Getting the instance id directly from addTblObj as, addTblObj() returns the correct instance value.
+                                // Since for 64 bit, the array alignment varies and $IDs[count($IDs)-1] gets corrupted.
+				$i=addTblObj("Device.X_Comcast_com_ParentalControl.ManagedServices.Service.");
+				//$IDs=explode(",",getInstanceIDs("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."));
+				//$i=$IDs[count($IDs)-1];
 				setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".Description",$service,false);
 				setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".Protocol",$protocol,false);
 				setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".StartPort",$startPort,false);
@@ -179,9 +183,11 @@ if (isset($_POST['add'])){
                                         $timeData = [$startTime, $endTime, $blockDays, false]/*p2j-array*/;
                                 }
 				//for the first rule
-				addTblObj("Device.X_Comcast_com_ParentalControl.ManagedServices.Service.");
-				$IDs=explode(",",getInstanceIDs("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."));
-				$i=$IDs[count($IDs)-1];
+                                // Getting the instance id directly from addTblObj as, addTblObj() returns the correct instance value.
+                                // Since for 64 bit, the array alignment varies and $IDs[count($IDs)-1] gets corrupted.
+				$i=addTblObj("Device.X_Comcast_com_ParentalControl.ManagedServices.Service.");
+				//$IDs=explode(",",getInstanceIDs("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."));
+				//$i=$IDs[count($IDs)-1];
 				setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".Description",$service,false);
 				setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".Protocol",$protocol,false);
 				setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".StartPort",$startPort,false);
@@ -194,9 +200,11 @@ if (isset($_POST['add'])){
 				setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".AlwaysBlock",$block,true);
 				if($timeData[3]){
 					//for the second rule
-					addTblObj("Device.X_Comcast_com_ParentalControl.ManagedServices.Service.");
-					$IDs=explode(",",getInstanceIDs("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."));
-					$i=$IDs[count($IDs)-1];
+                                        // Getting the instance id directly from addTblObj as, addTblObj() returns the correct instance value.
+                                        // Since for 64 bit, the array alignment varies and $IDs[count($IDs)-1] gets corrupted.
+					$i=addTblObj("Device.X_Comcast_com_ParentalControl.ManagedServices.Service.");
+					//$IDs=explode(",",getInstanceIDs("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."));
+					//$i=$IDs[count($IDs)-1];
 					setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".Description",$service,false);
 					setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".Protocol",$protocol,false);
 					setStr("Device.X_Comcast_com_ParentalControl.ManagedServices.Service."+$i+".StartPort",$startPort,false);
