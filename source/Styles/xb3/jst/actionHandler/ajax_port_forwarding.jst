@@ -71,9 +71,11 @@ if (isset($_POST['add'])){
 		$sport=$_POST['startport'];
 		$eport=$_POST['endport'];
 		if (getStr("Device.NAT.PortMappingNumberOfEntries")==0) {
-			addTblObj("Device.NAT.PortMapping.");
-			$IDs=explode(",",getInstanceIds("Device.NAT.PortMapping."));
-			$i=array_pop($IDs);
+                        // Getting the instance id directly from addTblObj as, addTblObj() returns the correct instance value.
+                        // Since for 64 bit, the array alignment varies and array_pop($idArr) gets corrupted.
+			$i=addTblObj("Device.NAT.PortMapping.");
+			//$IDs=explode(",",getInstanceIds("Device.NAT.PortMapping."));
+			//$i=array_pop($IDs);
 			$rootObjName ="Device.NAT.PortMapping.";
 			$paramArray = 
 				[
@@ -130,9 +132,11 @@ if (isset($_POST['add'])){
 				}
 			}
 			if ($result=="") {
-				addTblObj("Device.NAT.PortMapping.");
-				$IDs=explode(",",getInstanceIds("Device.NAT.PortMapping."));
-				$i=array_pop($IDs);
+                                // Getting the instance id directly from addTblObj as, addTblObj() returns the correct instance value.
+                                // Since for 64 bit, the array alignment varies and array_pop($idArr) gets corrupted.
+				$i=addTblObj("Device.NAT.PortMapping.");
+				//$IDs=explode(",",getInstanceIds("Device.NAT.PortMapping."));
+				//$i=array_pop($IDs);
 				$rootObjName ="Device.NAT.PortMapping.";
 				$paramArray = 
 					[
