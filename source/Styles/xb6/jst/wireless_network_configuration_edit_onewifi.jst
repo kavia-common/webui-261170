@@ -1166,7 +1166,6 @@ function setResetInfo(info) {
 				}else if($WPA3_compatibility_enable == "true"){
                                 ?>
                                 <option value="WPA3-Personal Compatibility"  <?% if ("WPA3-Personal Compatibility"==$security) echo( "selected");?> >WPA3-Personal Compatibility (Recommended)</option>
-                                <option value="WPA3-Personal Only"  <?% if ("WPA3-Personal Only"==$security) echo( "selected");?> >WPA3-Personal Only</option>
                                 <option value="WPA2_PSK_AES" id="secmode4" title="WPA requires an 8-63 ASCII character password or a 64 hex character password. Hex means only the following characters can be used: ABCDEF0123456789." <?% if ("WPA2_PSK_AES"==$security)        echo( "selected");?> >WPA2-PSK (AES)</option>
                                 <?%
                                 }else if($WPA3_enable == "true"){
@@ -1308,7 +1307,6 @@ function setResetInfo(info) {
                 }else if($WPA3_compatibility_enable == "true"){
                 ?>
                 <input name="path" id="path7" type="radio" value="WPA3-Personal Compatibility"><b>WPA3-Personal Compatibility (Recommended)</b><br><span>This is the recommended and default option as this mode gives best WiFi performance and optimum security. </span><br>
-                <input name="path" id="path8" type="radio" value="WPA3-Personal Only"><b >WPA3-Personal Only</b><br>
                 <input name="path" id="path2" type="radio" value="WPA2_PSK_AES" ><b>WPA2-PSK (AES) </b><br>
                 <?%
                 }else if($WPA3_enable == "true"){
