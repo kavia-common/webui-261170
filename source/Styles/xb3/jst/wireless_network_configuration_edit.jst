@@ -126,6 +126,7 @@ $partnerId = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_Syndication.PartnerId");
 $Mesh_Enable 	= getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.Mesh.Enable");
 $Mesh_State 	= getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_xOpsDeviceMgmt.Mesh.State");
 $Mesh_Mode = ($Mesh_Enable == 'true' && $Mesh_State == 'Full')?'true':'false';
+$WifiPersonalizationEnable = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_WiFiNeedsPersonalization");
 if($id != 1 && $id != 2) $Mesh_Mode = 'false';
 /*- In bridge mode don't show 'Mac filter settings ' -*/
 if(strstr($_SESSION["lanMode"], "bridge-static") ) {
@@ -565,7 +566,7 @@ $(document).ready(function() {
 		//return value.toLowerCase().indexOf("optimumwifi")==-1 && value.toLowerCase().indexOf("twcwifi")==-1 && value.toLowerCase().indexOf("cablewifi")==-1;
 	}, 'SSID containing "optimumwifi", "TWCWiFi", "cablewifi", "xfinity" and "xfinitywifi" are reserved !');
 	<?%
-	if(strpos($partnerId, "sky-") !== false) {
+	if (strpos($partnerId, "sky-") !== false || $WifiPersonalizationEnable === "false") {
 		echo(" $.validator.addMethod('not_defaulSSID', function(value, element, param) { return true;}, '');");
 		echo(" $.validator.addMethod('not_defaulPassword', function(value, element, param) { return true;}, '');");
 	} else {

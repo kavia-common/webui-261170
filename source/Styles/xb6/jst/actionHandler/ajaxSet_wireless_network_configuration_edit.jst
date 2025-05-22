@@ -68,6 +68,7 @@ $get_wireless_mode 	= getStr("Device.WiFi.Radio."+$i+".OperatingStandards");
 $get_channel_bandwidth 	= getStr("Device.WiFi.Radio."+$i+".OperatingChannelBandwidth");
 $get_encrypt_mode	= getStr("Device.WiFi.AccessPoint."+$i+".Security.ModeEnabled");
 $get_encrypt_method	= getStr("Device.WiFi.AccessPoint."+$i+".Security.X_CISCO_COM_EncryptionMethod");
+$WifiPersonalizationEnable = getStr("Device.DeviceInfo.X_RDKCENTRAL-COM_WiFiNeedsPersonalization");
 
 // security_mode from $encrypt_mode & $encrypt_method
 function security_mode($encrypt_mode, $encrypt_method) {
@@ -181,18 +182,20 @@ if ($i == 1 || $i == 2 || $i == 17) {
 				$validation = false;
 				$response_message = 'WiFi name is not valid. Please enter a new name !';
 			}
-			if (strpos($partnerId, "sky-") === false) {
-				//Choose a different Network Name (SSID) than the one provided on your gateway
-				$DefaultSSID = getStr("Device.WiFi.SSID."+$i+".X_COMCAST-COM_DefaultSSID");
-				if($validation && (strtolower($DefaultSSID) == strtolower($arConfig['network_name']))){
-					$validation = false;
-					$response_message = 'WiFi name is not valid. Please enter a new name !';
-				}
-				//Choose a different Network Password than the one provided on your gateway
-				$DefaultKeyPassphrase = getStr("Device.WiFi.AccessPoint."+$i+".Security.X_COMCAST-COM_DefaultKeyPassphrase");
-				if($validation && ($DefaultKeyPassphrase == $arConfig['network_password']) && ($arConfig['security']!="None")) {
-					$validation = false;
-					$response_message = 'Please change Network Password !';
+			if ($WifiPersonalizationEnable === "true") {
+				if (strpos($partnerId, "sky-") === false) {
+					//Choose a different Network Name (SSID) than the one provided on your gateway
+					$DefaultSSID = getStr("Device.WiFi.SSID."+$i+".X_COMCAST-COM_DefaultSSID");
+					if($validation && (strtolower($DefaultSSID) == strtolower($arConfig['network_name']))){
+						$validation = false;
+						$response_message = 'WiFi name is not valid. Please enter a new name !';
+					}
+					//Choose a different Network Password than the one provided on your gateway
+					$DefaultKeyPassphrase = getStr("Device.WiFi.AccessPoint."+$i+".Security.X_COMCAST-COM_DefaultKeyPassphrase");
+					if($validation && ($DefaultKeyPassphrase == $arConfig['network_password']) && ($arConfig['security']!="None")) {
+						$validation = false;
+						$response_message = 'Please change Network Password !';
+					}
 				}
 			}
 			if($validation){
