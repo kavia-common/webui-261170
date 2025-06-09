@@ -1084,5 +1084,43 @@ for ($i=1, $j=1; $i<count($ec_ids); $i++)
 	</table>
 </div>
 <?% } ?>
+<div class="module forms div_dsl">
+        <h2 id="netsetmess39">Device Stats</h2>
+        <div class="form-row ">
+                <span class="readonlyLabel" class="netAlign networkColor" id="netsetmess40">Device Status:</span>
+                <span class="value" id="<?% echo($idconn); ?>"><?% echo($Wan_Port_Status);?></span>
+        </div>
+</div>
+<?%            if($fileget){
+                        $ids_get = "Device.X_RDK_WanManager.CPEInterface.";
+                        $wanManagerVersion = getStr("Device.X_RDK_WanManager.Version");
+                        if($wanManagerVersion < 1.5){
+                                $ids_get = "Device.X_RDK_WanManager.CPEInterface.";
+                                $wanStatus_dm = ".Wan.ActiveLink";
+
+                        }
+                        else {
+                                $ids_get = "Device.X_RDK_WanManager.Interface.";
+                                $wanStatus_dm = ".Status";
+                        }
+                }
+                else{$ids_get = "Device.X_RDK-Central_COM_WanAgent.Interface.";}
+                $ids = explode(",",getInstanceIds($ids_get));
+                for($j=1;$j<=count($ids); $j++){
+                        $val_activeLink = getStr($ids_get+$j+$wanStatus_dm);
+                        if("Up" == $val_activeLink || "true" == $val_activeLink || "Active" == $val_activeLink){
+                                $wan_port_value=getStr($ids_get+$j+'.DisplayName');
+                                break;
+                        }
+                        else{$wan_port_value='-NA-';}
+                }
+?>
+<div class="module forms div_dsl">
+        <h2 id="netsetmess43">WAN Port</h2>
+        <div class="form-row">
+                <span class="readonlyLabel" class="netAlign networkColor" id="netsetmess44">Port Detail:</span>
+                <span class="value" id="<?% echo($idwanconn); ?>"><?% echo ($wan_port_value); ?></span>
+        </div>
+</div>
 </div> <!-- end #container -->
 <?% include('includes/footer.jst'); ?>
