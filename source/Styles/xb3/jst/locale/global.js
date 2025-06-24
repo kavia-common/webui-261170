@@ -43,6 +43,10 @@ function translateRadioSwitchTitle(){
 	});
 }
 jQuery(function($) {
+	//Wifi Radio Bands from URL id for Wifi edit pages
+	const id = parseInt(window.location.href.split("=")[1]);
+	var radio = (id == 1) ? 2.4 : ((id == 2) ? 5 : 6);
+	if(($("#locale").val() == "it") && (radio == 2.4)) radio = "2,4";
 	var do_translate = function(callback) {
 $('#username_label').text($.i18n('Username:'));
 $('#nonesec').text($.i18n('None'));
@@ -1007,11 +1011,14 @@ $("#wps_pair_btn").prop("value", $.i18n('PAIR WITH MY Wi-Fi CLIENT'));
 $("#pop_ok").prop("value", $.i18n('Apply'));
 $("#wireedthead").text($.i18n("Gateway > Connection >  Wi-Fi > Edit"));
 $("#wireedttip1").html($.i18n("<strong>Network Name (SSID):</strong> Identifies your home network from other nearby networks. Your default name can be found on the bottom label of the Gateway, but can be changed for easier identification."));
-$("#wireedttip2").html($.i18n("<strong>Mode:</strong>  %s GHz operates in {{supportedmode}} modes. Unless you have older Wi-Fi devices that use only 'b' mode, use the default 802.11 g/n for faster performance."));
+$("#wireedttip2").html($.i18n("<strong>Mode:</strong>  2.4 GHz operates in {{supportedmode}} modes. Unless you have older Wi-Fi devices that use only 'b' mode, use the default 802.11 g/n for faster performance.", radio));
 $("#wireedttip3").html($.i18n("<strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default WPAWPA2-PSK (TKIP/AES) setting is compatible with most devices and provides the best security and performance."));
 $("#wireedttip4").html($.i18n("<strong>Channel Selection:</strong>  Channel to be used for your home Wi-Fi network. In Automatic mode (default), the Gateway will select the channel with the least amount of Wi-Fi interference. In Manual mode, you can choose the channel to be used."));
 $("#wireedttip5").html($.i18n("<strong>Network Password(Key):</strong> Required by Wi-Fi products to connect to your secure network. The default setting can be found on the bottom label of the Gateway."));
 $("#wireedttip6").html($.i18n("<strong>Broadcast Network Name (SSID):</strong>  If enabled, the Network Name (SSID) will be shown in the list of available networks. (If unchecked, you'll need to enter the exact Network Name (SSID) to connect.)"));
+$("#wireedttip7").html($.i18n("<strong>Mode:</strong>  2.4 GHz operates in {{supportedmode}} modes.", radio));
+$("#wireedttip8").html($.i18n("<strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default {{securitymode}} setting is compatible with most devices and provides the best security and performance."));
+$("#wireedttip9").html($.i18n("<strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Router. The default {{securitymode}} setting is compatible with most devices and provides the best security and performance."));
 $("#wireedtmess1").text($.i18n("Wireless Network:"));
 $("#wireedtmess2").text($.i18n("Network Name (SSID):"));
 $("#wireedtmess3").text($.i18n("Security Mode:"));
@@ -1088,8 +1095,6 @@ $("b[id^='enabledmess1']").text($.i18n("Enabled"));
 $("span[id^='enablespanid']").text($.i18n("Enabled"));
 $("span[id^='disablespanid']").text($.i18n("Disabled"));
 $("b[id^='disabledmess1']").text($.i18n("Disabled"));
-$("#wireedittip2").html($.i18n("<strong>Mode:</strong>  "));
-$("#wireedittip2_1").text($.i18n(" GHz operates in {{supportedmode}} modes. Unless you have older Wi-Fi devices that use only 'b' mode, use the default 802.11 g/n for faster performance."));
 $("#dsxloghead").text($.i18n("Gateway > Connection > QoS > DSX logs"));
 $("#log_summary").text($.i18n("There are currently no DSX Logs"));
 $("#dsx_metrics").text($.i18n("Metrics"));
@@ -1146,6 +1151,9 @@ jQuery(function() {
 	$.extend($.i18n.parser.emitter, {
 		supportedmode: function() {
 			return "";
+		},
+		securitymode: function() {
+			return "";
 		}
 	});
 });
@@ -1160,6 +1168,8 @@ $.i18n().load( {
 		"to view and manage your list of connected/offline devices. You can block access to your home network for any device, among many other features and settings.":"to enable parental controls for devices connected to your home network, among many other features and settings.",
 		"MAP_T:":"MAP-T:",
 		"MAP_T Sharing Ratio:":"MAP-T Sharing Ratio:",
-		" app":" App"
+		" app":" App",
+		"<strong>Mode:</strong>  2.4 GHz operates in {{supportedmode}} modes. Unless you have older Wi-Fi devices that use only 'b' mode, use the default 802.11 g/n for faster performance.":"<strong>Mode:</strong>  $1 GHz operates in {{supportedmode}} modes. Unless you have older Wi-Fi devices that use only 'b' mode, use the default 802.11 g/n for faster performance.",
+		"<strong>Mode:</strong>  2.4 GHz operates in {{supportedmode}} modes.":"<strong>Mode:</strong>  $1 GHz operates in {{supportedmode}} modes."
 	}
 });

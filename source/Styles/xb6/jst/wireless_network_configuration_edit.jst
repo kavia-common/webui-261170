@@ -799,6 +799,19 @@ wpa2psk ==> 8 to 63 Ascii characters
 		$.extend($.i18n.parser.emitter, {
 			supportedmode: function() {
 				return "<?% echo($supported_mode); ?>".split(',').join('/');;
+                        },
+			securitymode: function() {
+				securitymode = "";
+				if("<?% echo( $id); ?>" == 17){
+						securitymode = "WPA3-Personal Only";
+				}else{
+					if("<?% echo( $WPA3_enable); ?>" == "true"){
+						securitymode = "WPA3-Personal Transition";
+					}else{
+						securitymode = "WPA2-PSK (AES)";
+					}
+				}
+				return securitymode;
 			}
 		});
 	});
@@ -995,17 +1008,17 @@ function setResetInfo(info) {
 		if($id == 17)
 		{
 		?>
-		<p class="hidden"><strong>Mode:</strong>  <?% echo( $radio_band); ?> GHz operates in ax modes.</p>
-		<p class="hidden"><strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default  WPA3-Personal Only setting is compatible with most devices and provides the best security and performance.</p>
+		<p class="hidden" id="wireedttip7"><strong>Mode:</strong>  <?% echo( $radio_band); ?> GHz operates in <?% echo($supported_mode); ?> modes.</p>
+		<p class="hidden" id="wireedttip8"><strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default  WPA3-Personal Only setting is compatible with most devices and provides the best security and performance.</p>
 		<?%
-		 }else
-                {?>
-		<p class="hidden"><strong>Mode:</strong>  <?% echo( $radio_band); ?> GHz operates in <?% echo($supported_mode); ?> modes.</p>
-                <?% if($WPA3_enable == "true"){ ?>
-                <p class="hidden"><strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default WPA3-Personal Transition setting is compatible with most devices and provides the best security and performance.</p>
-                <?% }else{ ?>
-                <p class="hidden"><strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default WPA2-PSK (AES) setting is compatible with most devices and provides the best security and performance.</p>
-                <?%} }?>
+		}else{?>
+			<p class="hidden" id="wireedttip7"><strong>Mode:</strong>  <?% echo( $radio_band); ?> GHz operates in <?% echo($supported_mode); ?> modes.</p>
+                	<?% if($WPA3_enable == "true"){ ?>
+                	<p class="hidden" id="wireedttip8"><strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default WPA3-Personal Transition setting is compatible with most devices and provides the best security and performance.</p>
+                	<?% }else{ ?>
+                	<p class="hidden" id="wireedttip8"><strong>Security Mode:</strong> Secures data between your Wi-Fi devices and the Gateway. The default WPA2-PSK (AES) setting is compatible with most devices and provides the best security and performance.</p>
+                 	<?%}
+                }?>
 		<p class="hidden" id="wireedttip4"><strong>Channel Selection:</strong>  Channel to be used for your home Wi-Fi network. In Automatic mode (default), the Gateway will select the channel with the least amount of Wi-Fi interference. In Manual mode, you can choose the channel to be used.</p>
 		<p class="hidden" id="wireedttip5"><strong>Network Password(Key):</strong> Required by Wi-Fi products to connect to your secure network. The default setting can be found on the bottom label of the Gateway. </p>
 		<p class="hidden" id="wireedttip6"><strong>Broadcast Network Name (SSID):</strong>  If enabled, the Network Name (SSID) will be shown in the list of available networks. (If unchecked, you'll need to enter the exact Network Name (SSID) to connect.)</p>
